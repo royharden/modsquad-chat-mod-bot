@@ -1,9 +1,10 @@
-import { useCallback, useMemo, useState } from "react";
 import { Link, Route, Routes } from "react-router-dom";
 import { ShieldAlert, ExternalLink } from "lucide-react";
 import { Studio } from "./components/Studio";
 import { RulesPage } from "./components/RulesPage";
 import { ReportPage } from "./components/ReportPage";
+
+export { useLocalState } from "./lib/localState";
 
 export default function App() {
   return (
@@ -28,25 +29,3 @@ export function SimulationBadge() {
   );
 }
 
-export function useLocalState<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? (JSON.parse(raw) as T) : initial;
-    } catch {
-      return initial;
-    }
-  });
-  const update = useCallback(
-    (next: T) => {
-      setValue(next);
-      try {
-        localStorage.setItem(key, JSON.stringify(next));
-      } catch {
-        // storage unavailable — session-only
-      }
-    },
-    [key],
-  );
-  return [value, update] as const;
-}
