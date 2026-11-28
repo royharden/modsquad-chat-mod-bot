@@ -134,13 +134,15 @@ real policy code. **Live Jev** calls the model for every message as it
 arrives. The **Mock writer** toggle replaces LLM recap writing with template
 text built from the numbers — Jev still runs live in mock mode.
 
-## Screenshots
+## Local checks
 
-![Studio view](docs/screenshot-studio.png)
-_Chat column (left), mod queue (middle), highlights and stats (right)._
+```bash
+npm ci
+npm test          # paste parsing, mod policy and recorded-judgment tests (offline)
+npm run typecheck
+```
 
-![Recap report](docs/screenshot-report.png)
-_Read-only end-of-stream report at `/r/:slug`._
+Both pass locally (2026-11-28). Mod policy settings persist in browser local storage.
 
 ## Limitations
 
