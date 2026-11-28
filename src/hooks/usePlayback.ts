@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SIMULATOR_CONTEXT, type SimulatorName } from "../lib/fixtures";
+import { POLICY_STORAGE_KEY, useLocalState } from "../lib/localState";
 import type { ChatMessage, ModPolicy, StreamContext } from "../lib/types";
 import { DEFAULT_POLICY } from "../lib/types";
 
@@ -144,6 +145,7 @@ export function useStreamContext(
 }
 
 export function usePolicy() {
-  const [policy, setPolicy] = useState<ModPolicy>(DEFAULT_POLICY);
+  const [stored, setPolicy] = useLocalState<ModPolicy>(POLICY_STORAGE_KEY, DEFAULT_POLICY);
+  const policy = { ...DEFAULT_POLICY, ...stored };
   return { policy, setPolicy };
 }
